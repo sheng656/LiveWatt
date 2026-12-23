@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LiveWatt</string>
+
+    <string name="nav_themes">表盘</string>
+    <string name="nav_history">曲线</string>
+    <string name="nav_alarms">提醒</string>
+    <string name="nav_settings">设置</string>
+    <string name="action_back">返回</string>
+    <string name="action_dismiss">关闭提醒</string>
+    <string name="action_stop">停止</string>
+    <string name="action_delete">删除</string>
+
+    <string name="tier_idle">待机</string>
+    <string name="tier_trickle">涓流</string>
+    <string name="tier_standard">标准充电</string>
+    <string name="tier_fast">快充</string>
+    <string name="tier_super_fast">超级快充</string>
+    <string name="tier_hyper_fast">疾速秒充</string>
+    <string name="plug_battery">电池供电</string>
+    <string name="plug_ac">充电器</string>
+    <string name="plug_usb">USB</string>
+    <string name="plug_wireless">无线充</string>
+    <string name="plug_dock">底座</string>
+
+    <string name="metric_current">电流</string>
+    <string name="metric_voltage">电压</string>
+    <string name="metric_temp">温度</string>
+    <string name="metric_peak">峰值</string>
+    <string name="metric_battery">当前电量</string>
+    <string name="peak_inline">峰值 %1$.1f W</string>
+    <string name="status_full">已充满</string>
+    <string name="status_discharging">轻点屏幕进入纯黑拍照模式</string>
+
+    <string name="themes_title">OLED 表盘主题</string>
+    <string name="accent_title">强调色</string>
+    <string name="theme_pure_digital">极简大数字</string>
+    <string name="theme_pure_digital_desc">等宽数字搭配实时微型功率折线（免费）</string>
+    <string name="theme_dot_matrix">点阵屏幕</string>
+    <string name="theme_dot_matrix_desc">5×7 LED 点阵风格，OLED 夜间极具辨识度</string>
+    <string name="theme_seven_segment">七段数码管</string>
+    <string name="theme_seven_segment_desc">复古倾斜硬件数码管显示，带暗底残影</string>
+    <string name="theme_analog_gauge">模拟功率表</string>
+    <string name="theme_analog_gauge_desc">自动量程指针表盘，带会话峰值标记</string>
+
+    <string name="history_title">历史充电曲线</string>
+    <string name="history_curve_title">功率与温度曲线</string>
+    <string name="history_sample_curve">示例预览曲线</string>
+    <string name="history_pro_title">解锁完整充电历史曲线</string>
+    <string name="history_pro_desc">在本地保存每次充电记录，支持双轴交互拖动查看功率、温度与电量变化。</string>
+    <string name="history_empty">暂无充电记录。开启后台监控或充电时保持应用前台即可自动记录。</string>
+    <string name="history_no_samples">正在采集数据…</string>
+    <string name="legend_watts">功率 (W)</string>
+    <string name="legend_temp">温度</string>
+    <string name="history_drag_hint">左右拖动查看数值</string>
+
+    <string name="alarms_title">电池保护提醒</string>
+    <string name="alarm_charge_limit_label">目标电量提醒</string>
+    <string name="alarm_charge_limit_desc">充到指定电量（如 80%）自动响铃，延长电池寿命</string>
+    <string name="alarm_target_level">目标电量</string>
+    <string name="alarm_temp_label">高温安全警报</string>
+    <string name="alarm_temp_desc">快充时电池温度过高立即告警提醒</string>
+    <string name="alarm_threshold_temp">温度阈值</string>
+    <string name="alarm_bg_monitor_title">后台充电监控服务</string>
+    <string name="alarm_bg_monitor_desc">仅在插线充电时运行以保障锁屏提醒与完整曲线，拔线自动销毁省电。</string>
+    <string name="alarm_override_silent_title">无视静音模式响铃</string>
+    <string name="alarm_override_silent_desc">使用闹钟通道发声，手机静音也能及时听到</string>
+    <string name="alarm_test_button">测试响铃效果</string>
+    <string name="alarm_test_title">LiveWatt 测试提醒</string>
+    <string name="alarm_charge_limit_title">已充至目标电量：%1$d%%</string>
+    <string name="alarm_charge_limit_body">建议及时拔下充电器以保护电池健康。</string>
+    <string name="alarm_high_temp_title">电池温度过高：%1$s</string>
+    <string name="alarm_high_temp_body">建议暂停快充或移除保护壳降温。</string>
+    <string name="banner_high_temp">电池温度过高！轻点关闭响铃。</string>
+    <string name="banner_charge_limit">已充至 %1$d%%，请及时拔线保护电池。</string>
+
+    <string name="channel_monitor_name">充电监控</string>
+    <string name="channel_monitor_desc">仅在插线充电时显示的实时瓦数通知</string>
+    <string name="channel_alerts_name">电池警报</string>
+    <string name="channel_alerts_desc">目标电量与高温安全提醒</string>
+    <string name="monitor_notif_charging">峰值 %1$.1f W · 轻点打开 OLED 监控屏</string>
+    <string name="monitor_notif_waiting">正在检测充电器连接…</string>
+
+    <string name="settings_title">设置与硬件校准</string>
+    <string name="section_auto_display">插线自动显示</string>
+    <string name="section_display">显示偏好</string>
+    <string name="section_calibration">硬件校准</string>
+    <string name="section_privacy">隐私与购买</string>
+    <string name="screensaver_guide_desc">零敏感权限方案：在系统「屏保」中选择 LiveWatt，充电黑屏时自动亮起纯黑瓦数屏。</string>
+    <string name="action_open_screensaver_settings">打开系统屏保设置</string>
+    <string name="auto_launch_title">插线立即自动弹出</string>
+    <string name="auto_launch_desc_ready">检测到插入充电线时立即弹出纯黑监控屏。</string>
+    <string name="auto_launch_desc_permission">可选：授予「显示在其他应用上层」权限后可插线秒弹。</string>
+    <string name="temp_unit_label">温度单位</string>
+    <string name="dim_mode_title">夜间低亮模式</string>
+    <string name="dim_mode_desc">降低表盘亮度，放在床头不刺眼</string>
+    <string name="keep_screen_on_title">保持屏幕常亮</string>
+    <string name="keep_screen_on_desc">即使未插线，停留在主表盘时也不息屏</string>
+    <string name="calibration_explainer">系统 BatteryManager 返回的是进入电芯的净功率 (V × I)，受发热与屏幕耗电影响，通常会略低于充电头标称输出。</string>
+    <string name="dual_cell_title">双电芯电池倍率 (2×)</string>
+    <string name="dual_cell_desc">若一加、OPPO、小米等机型读数只有实际一半，请开启此项</string>
+    <string name="smoothing_title">读数平滑滤波</string>
+    <string name="smoothing_desc">启用 EMA 滑动滤波，避免瓦数数字频繁跳动</string>
+    <string name="unit_mode_label">电流单位覆盖</string>
+    <string name="polarity_mode_label">电流极性覆盖</string>
+    <string name="mode_auto">自动</string>
+    <string name="mode_normal">正向</string>
+    <string name="mode_inverted">反转</string>
+    <string name="privacy_pledge_title">100% 离线 · 零数据收集</string>
+    <string name="privacy_pledge_desc">无广告、无埋点、无账号、无联网权限，所有充电历史仅保存在你的手机本地。</string>
+    <string name="action_restore_purchases">恢复购买</string>
+
+    <string name="pro_active_title">LiveWatt Pro 已激活</string>
+    <string name="pro_active_desc">永久买断已解锁 · 感谢支持独立开发</string>
+    <string name="pro_banner_title">LiveWatt Pro 永久版</string>
+    <string name="pro_banner_desc">一次买断 · 永久无广告 · 无订阅套路</string>
+    <string name="pro_upgrade_short">解锁</string>
+    <string name="pro_unlock_cta">解锁 LiveWatt Pro</string>
+    <string name="paywall_badge">一次性买断 · 绝无订阅</string>
+    <string name="paywall_title">升级至 LiveWatt Pro</string>
+    <string name="paywall_subtitle">付费一次永久拥有全部功能，免费核心监控屏永久零广告。</string>
+    <string name="paywall_feature_1">自定义电量提醒（默认 80% 响铃保护电池寿命）</string>
+    <string name="paywall_feature_2">快充高温安全警报，实时守护电池健康</string>
+    <string name="paywall_feature_3">本地充电历史与交互式功率/温度双轴曲线</string>
+    <string name="paywall_feature_4">解锁点阵、七段数码管、模拟指针表与 5 款高亮配色</string>
+    <string name="paywall_buy_with_price">永久解锁 Pro · %1$s</string>
+    <string name="paywall_buy_default">永久解锁 Pro</string>
+
+    <string name="billing_purchased">LiveWatt Pro 已解锁！</string>
+    <string name="billing_restored">已恢复 Pro 购买权益。</string>
+    <string name="billing_nothing_to_restore">未找到可恢复的 Pro 购买记录。</string>
+    <string name="billing_pending">订单正在等待支付确认。</string>
+    <string name="billing_unavailable">当前无法连接 Google Play 结算服务。</string>
+</resources>

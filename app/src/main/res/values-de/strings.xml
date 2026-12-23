@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LiveWatt</string>
+
+    <string name="nav_themes">Designs</string>
+    <string name="nav_history">Verlauf</string>
+    <string name="nav_alarms">Alarme</string>
+    <string name="nav_settings">Optionen</string>
+    <string name="action_back">Zurück</string>
+    <string name="action_dismiss">Schließen</string>
+    <string name="action_stop">Stopp</string>
+    <string name="action_delete">Löschen</string>
+
+    <string name="tier_idle">Leerlauf</string>
+    <string name="tier_trickle">Erhaltung</string>
+    <string name="tier_standard">Standard</string>
+    <string name="tier_fast">Schnellladen</string>
+    <string name="tier_super_fast">Super Fast</string>
+    <string name="tier_hyper_fast">Hyper Charge</string>
+    <string name="plug_battery">Akku</string>
+    <string name="plug_ac">Netzteil</string>
+    <string name="plug_usb">USB</string>
+    <string name="plug_wireless">Kabellos</string>
+    <string name="plug_dock">Dock</string>
+
+    <string name="metric_current">Strom</string>
+    <string name="metric_voltage">Spannung</string>
+    <string name="metric_temp">Temp</string>
+    <string name="metric_peak">Spitze</string>
+    <string name="metric_battery">Akkustand</string>
+    <string name="peak_inline">SPITZE %1$.1f W</string>
+    <string name="status_full">VOLLSTÄNDIG GELADEN</string>
+    <string name="status_discharging">TIPPEN FÜR VOLLBILDMODUS</string>
+
+    <string name="themes_title">OLED-Zifferblätter</string>
+    <string name="accent_title">AKZENTFARBE</string>
+    <string name="theme_pure_digital">Pure Digital</string>
+    <string name="theme_pure_digital_desc">Minimalistische Ziffern mit Live-Kurve (Gratis)</string>
+    <string name="theme_dot_matrix">Dot Matrix</string>
+    <string name="theme_dot_matrix_desc">5×7 LED-Pixelmatrix im Retro-Hardware-Stil</string>
+    <string name="theme_seven_segment">7-Segment-LED</string>
+    <string name="theme_seven_segment_desc">Klassische geneigte Segmentanzeige</string>
+    <string name="theme_analog_gauge">Analoger Wattmesser</string>
+    <string name="theme_analog_gauge_desc">Zeigerinstrument mit automatischem Messbereich</string>
+
+    <string name="history_title">Ladeverlauf</string>
+    <string name="history_curve_title">LEISTUNGS- &amp; TEMPERATURKURVE</string>
+    <string name="history_sample_curve">BEISPIELVORSCHAU</string>
+    <string name="history_pro_title">Alle Ladekurven freischalten</string>
+    <string name="history_pro_desc">Speichere jede Ladung lokal auf dem Gerät mit interaktiven Watt- und Temperaturdiagrammen.</string>
+    <string name="history_empty">Noch keine Einträge. Aktiviere die Hintergrundüberwachung oder lasse LiveWatt beim Laden geöffnet.</string>
+    <string name="history_no_samples">Messwerte werden erfasst…</string>
+    <string name="legend_watts">Watt (W)</string>
+    <string name="legend_temp">Temp</string>
+    <string name="history_drag_hint">Ziehen zum Prüfen</string>
+
+    <string name="alarms_title">Akkuschutz-Alarme</string>
+    <string name="alarm_charge_limit_label">Ladelimit-Alarm</string>
+    <string name="alarm_charge_limit_desc">Klingelt bei deinem Wunschwert (z. B. 80 %) zum Schutz des Akkus</string>
+    <string name="alarm_target_level">ZIELLADESTAND</string>
+    <string name="alarm_temp_label">Überhitzungsalarm</string>
+    <string name="alarm_temp_desc">Warnt sofort bei zu hoher Akkutemperatur</string>
+    <string name="alarm_threshold_temp">TEMPERATURGRENZE</string>
+    <string name="alarm_bg_monitor_title">Hintergrund-Überwachung</string>
+    <string name="alarm_bg_monitor_desc">Läuft nur beim Laden und stoppt automatisch beim Trennen.</string>
+    <string name="alarm_override_silent_title">Lautlosmodus umgehen</string>
+    <string name="alarm_override_silent_desc">Nutzt den Wecker-Kanal, auch wenn stummgeschaltet</string>
+    <string name="alarm_test_button">Alarmton testen</string>
+    <string name="alarm_test_title">LiveWatt Testalarm</string>
+    <string name="alarm_charge_limit_title">Ladelimit erreicht: %1$d%%</string>
+    <string name="alarm_charge_limit_body">Bitte Ladegerät abstecken, um den Akku zu schonen.</string>
+    <string name="alarm_high_temp_title">Hohe Akkutemperatur: %1$s</string>
+    <string name="alarm_high_temp_body">Gerät abkühlen lassen oder Schnellladen pausieren.</string>
+    <string name="banner_high_temp">Akku überhitzt! Tippen zum Stummschalten.</string>
+    <string name="banner_charge_limit">%1$d%% erreicht! Ladegerät trennen.</string>
+
+    <string name="channel_monitor_name">Ladeüberwachung</string>
+    <string name="channel_monitor_desc">Live-Watt-Benachrichtigung nur während des Ladens</string>
+    <string name="channel_alerts_name">Akku-Alarme</string>
+    <string name="channel_alerts_desc">Ladelimit- und Temperaturwarnungen</string>
+    <string name="monitor_notif_charging">Spitze %1$.1f W · Tippen zum Öffnen</string>
+    <string name="monitor_notif_waiting">Warte auf Ladegerät…</string>
+
+    <string name="settings_title">Einstellungen &amp; Kalibrierung</string>
+    <string name="section_auto_display">Automatische Anzeige</string>
+    <string name="section_display">Anzeige</string>
+    <string name="section_calibration">Hardware-Kalibrierung</string>
+    <string name="section_privacy">Datenschutz &amp; Kauf</string>
+    <string name="screensaver_guide_desc">Ohne Sonderrechte: Wähle LiveWatt als Android-Bildschirmschoner für automatische OLED-Anzeige.</string>
+    <string name="action_open_screensaver_settings">Bildschirmschoner öffnen</string>
+    <string name="auto_launch_title">Sofortstart beim Einstecken</string>
+    <string name="auto_launch_desc_ready">Öffnet LiveWatt sofort beim Anschließen des Kabels.</string>
+    <string name="auto_launch_desc_permission">Optional: „Über anderen Apps anzeigen“ erlauben.</string>
+    <string name="temp_unit_label">Temperatureinheit</string>
+    <string name="dim_mode_title">Nachtmodus (gedimmt)</string>
+    <string name="dim_mode_desc">Reduziert die Helligkeit für den Nachttisch</string>
+    <string name="keep_screen_on_title">Bildschirm immer an</string>
+    <string name="keep_screen_on_desc">Verhindert Timeout auch ohne Ladegerät</string>
+    <string name="calibration_explainer">BatteryManager misst die Nettoleistung in der Akkuzelle (V × I) – meist etwas unter der Nennleistung des Netzteils.</string>
+    <string name="dual_cell_title">Dual-Cell-Akku (2×)</string>
+    <string name="dual_cell_desc">Aktivieren, falls OnePlus/OPPO/Xiaomi die halbe Wattzahl anzeigen</string>
+    <string name="smoothing_title">Messwert-Glättung</string>
+    <string name="smoothing_desc">EMA-Filter gegen starkes Flackern der Zahlen</string>
+    <string name="unit_mode_label">STROMEINHEIT</string>
+    <string name="polarity_mode_label">POLARITÄT</string>
+    <string name="mode_auto">Auto</string>
+    <string name="mode_normal">Normal</string>
+    <string name="mode_inverted">Invertiert</string>
+    <string name="privacy_pledge_title">100 % Offline · Keine Datenerfassung</string>
+    <string name="privacy_pledge_desc">Keine Werbung, kein Tracking, keine Internet-Berechtigung. Alle Daten bleiben auf deinem Gerät.</string>
+    <string name="action_restore_purchases">Käufe wiederherstellen</string>
+
+    <string name="pro_active_title">LiveWatt Pro aktiv</string>
+    <string name="pro_active_desc">Lebenslang freigeschaltet · Vielen Dank!</string>
+    <string name="pro_banner_title">LiveWatt Pro (Einmalkauf)</string>
+    <string name="pro_banner_desc">Einmal zahlen · Keine Werbung · Kein Abo</string>
+    <string name="pro_upgrade_short">Freischalten</string>
+    <string name="pro_unlock_cta">LiveWatt Pro freischalten</string>
+    <string name="paywall_badge">EINMALKAUF · KEIN ABONNEMENT</string>
+    <string name="paywall_title">Auf LiveWatt Pro upgraden</string>
+    <string name="paywall_subtitle">Einmal bezahlen, dauerhaft nutzen. Die Basisanzeige bleibt werbefrei.</string>
+    <string name="paywall_feature_1">Eigenes Ladelimit mit Alarm (z. B. 80 %)</string>
+    <string name="paywall_feature_2">Überhitzungswarnung beim Schnellladen</string>
+    <string name="paywall_feature_3">Lokaler Ladeverlauf mit Watt-/Temperaturkurve</string>
+    <string name="paywall_feature_4">Dot Matrix, 7-Segment, Analogmesser &amp; 5 Farben</string>
+    <string name="paywall_buy_with_price">Pro freischalten · %1$s</string>
+    <string name="paywall_buy_default">Pro freischalten</string>
+
+    <string name="billing_purchased">LiveWatt Pro freigeschaltet!</string>
+    <string name="billing_restored">Kauf wiederhergestellt.</string>
+    <string name="billing_nothing_to_restore">Kein früherer Kauf gefunden.</string>
+    <string name="billing_pending">Kaufbestätigung ausstehend.</string>
+    <string name="billing_unavailable">Google Play Billing derzeit nicht verfügbar.</string>
+</resources>

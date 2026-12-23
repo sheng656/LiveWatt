@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LiveWatt</string>
+
+    <string name="nav_themes">テーマ</string>
+    <string name="nav_history">履歴</string>
+    <string name="nav_alarms">アラーム</string>
+    <string name="nav_settings">設定</string>
+    <string name="action_back">戻る</string>
+    <string name="action_dismiss">解除</string>
+    <string name="action_stop">停止</string>
+    <string name="action_delete">削除</string>
+
+    <string name="tier_idle">待機</string>
+    <string name="tier_trickle">トリクル</string>
+    <string name="tier_standard">通常充電</string>
+    <string name="tier_fast">急速充電</string>
+    <string name="tier_super_fast">超急速</string>
+    <string name="tier_hyper_fast">ハイパー</string>
+    <string name="plug_battery">バッテリー</string>
+    <string name="plug_ac">AC</string>
+    <string name="plug_usb">USB</string>
+    <string name="plug_wireless">ワイヤレス</string>
+    <string name="plug_dock">ドック</string>
+
+    <string name="metric_current">電流</string>
+    <string name="metric_voltage">電圧</string>
+    <string name="metric_temp">温度</string>
+    <string name="metric_peak">ピーク</string>
+    <string name="metric_battery">バッテリー残量</string>
+    <string name="peak_inline">ピーク %1$.1f W</string>
+    <string name="status_full">充電完了</string>
+    <string name="status_discharging">タップで没入モード切替</string>
+
+    <string name="themes_title">OLED 文字盤テーマ</string>
+    <string name="accent_title">アクセントカラー</string>
+    <string name="theme_pure_digital">ピュアデジタル</string>
+    <string name="theme_pure_digital_desc">リアルタイム波形付きミニマル数字（無料）</string>
+    <string name="theme_dot_matrix">ドットマトリクス</string>
+    <string name="theme_dot_matrix_desc">5×7 LED ピクセル風デザイン</string>
+    <string name="theme_seven_segment">7セグメントLED</string>
+    <string name="theme_seven_segment_desc">クラシックなハードウェア管ディスプレイ</string>
+    <string name="theme_analog_gauge">アナログ電力計</string>
+    <string name="theme_analog_gauge_desc">自動レンジ針メーター＆ピークマーカー</string>
+
+    <string name="history_title">充電履歴</string>
+    <string name="history_curve_title">電力・温度カーブ</string>
+    <string name="history_sample_curve">サンプル表示</string>
+    <string name="history_pro_title">すべての充電カーブを解除</string>
+    <string name="history_pro_desc">充電ごとの電力と温度グラフを端末内にローカル保存し、ドラッグで確認できます。</string>
+    <string name="history_empty">履歴がまだありません。バックグラウンド監視を有効にするか充電中に開いてください。</string>
+    <string name="history_no_samples">データ収集中…</string>
+    <string name="legend_watts">電力 (W)</string>
+    <string name="legend_temp">温度</string>
+    <string name="history_drag_hint">左右にドラッグして確認</string>
+
+    <string name="alarms_title">バッテリー保護アラーム</string>
+    <string name="alarm_charge_limit_label">目標充電アラーム</string>
+    <string name="alarm_charge_limit_desc">設定値（例: 80%）に達したら通知音でお知らせします</string>
+    <string name="alarm_target_level">目標残量</string>
+    <string name="alarm_temp_label">高温アラーム</string>
+    <string name="alarm_temp_desc">急速充電中に高温になった際、即座に警告します</string>
+    <string name="alarm_threshold_temp">温度しきい値</string>
+    <string name="alarm_bg_monitor_title">バックグラウンド充電監視</string>
+    <string name="alarm_bg_monitor_desc">充電中のみ動作し、ケーブルを抜くと自動停止します。</string>
+    <string name="alarm_override_silent_title">マナーモードをバイパス</string>
+    <string name="alarm_override_silent_desc">アラーム音量で確実に鳴動させます</string>
+    <string name="alarm_test_button">アラーム音をテスト</string>
+    <string name="alarm_test_title">LiveWatt テストアラーム</string>
+    <string name="alarm_charge_limit_title">目標残量に到達: %1$d%%</string>
+    <string name="alarm_charge_limit_body">バッテリー寿命を延ばすためケーブルを抜いてください。</string>
+    <string name="alarm_high_temp_title">バッテリー高温: %1$s</string>
+    <string name="alarm_high_temp_body">充電を一時停止して冷却をおすすめします。</string>
+    <string name="banner_high_temp">バッテリーが高温です！タップで停止。</string>
+    <string name="banner_charge_limit">%1$d%% に到達しました。ケーブルを抜いてください。</string>
+
+    <string name="channel_monitor_name">充電モニター</string>
+    <string name="channel_monitor_desc">充電中のみ表示されるリアルタイム通知</string>
+    <string name="channel_alerts_name">バッテリー警告</string>
+    <string name="channel_alerts_desc">充電上限・高温警告通知</string>
+    <string name="monitor_notif_charging">ピーク %1$.1f W · タップで開く</string>
+    <string name="monitor_notif_waiting">充電器を待機中…</string>
+
+    <string name="settings_title">設定とキャリブレーション</string>
+    <string name="section_auto_display">自動表示</string>
+    <string name="section_display">表示</string>
+    <string name="section_calibration">ハードウェア校正</string>
+    <string name="section_privacy">プライバシーと購入</string>
+    <string name="screensaver_guide_desc">権限不要モード：Androidのスクリーンセーバー設定でLiveWattを選ぶと充電中に自動起動します。</string>
+    <string name="action_open_screensaver_settings">スクリーンセーバー設定を開く</string>
+    <string name="auto_launch_title">接続時に即座に自動起動</string>
+    <string name="auto_launch_desc_ready">充電ケーブル接続と同時にLiveWattを表示します。</string>
+    <string name="auto_launch_desc_permission">任意：「他のアプリの上に表示」を許可すると接続直後に開きます。</string>
+    <string name="temp_unit_label">温度単位</string>
+    <string name="dim_mode_title">ナイトスタンド低輝度</string>
+    <string name="dim_mode_desc">就寝時用に文字盤の輝度を下げます</string>
+    <string name="keep_screen_on_title">画面を常にオン</string>
+    <string name="keep_screen_on_desc">未接続時でもダッシュボード画面を消灯しません</string>
+    <string name="calibration_explainer">BatteryManagerはバッテリーセルへの正味電力(V × I)を返すため、発熱や画面消費分だけ充電器公称値より低くなります。</string>
+    <string name="dual_cell_title">デュアルセル補正 (2×)</string>
+    <string name="dual_cell_desc">OnePlus/OPPO/Xiaomi等で電力が半分に表示される場合に有効化</string>
+    <string name="smoothing_title">読み取り平滑化</string>
+    <string name="smoothing_desc">EMAフィルタで数値のちらつきを抑えます</string>
+    <string name="unit_mode_label">電流単位の上書き</string>
+    <string name="polarity_mode_label">極性の上書き</string>
+    <string name="mode_auto">自動</string>
+    <string name="mode_normal">通常</string>
+    <string name="mode_inverted">反転</string>
+    <string name="privacy_pledge_title">100% オフライン・データ収集ゼロ</string>
+    <string name="privacy_pledge_desc">広告なし・解析なし・通信権限なし。すべての充電履歴は端末内のみに保存されます。</string>
+    <string name="action_restore_purchases">購入を復元</string>
+
+    <string name="pro_active_title">LiveWatt Pro 有効</string>
+    <string name="pro_active_desc">買い切り解除済み・ご利用ありがとうございます</string>
+    <string name="pro_banner_title">LiveWatt Pro（買い切り）</string>
+    <string name="pro_banner_desc">1回限りの購入・広告なし・サブスクなし</string>
+    <string name="pro_upgrade_short">解除</string>
+    <string name="pro_unlock_cta">LiveWatt Pro を解除</string>
+    <string name="paywall_badge">買い切り版・サブスクリプションなし</string>
+    <string name="paywall_title">LiveWatt Pro にアップグレード</string>
+    <string name="paywall_subtitle">一度の購入ですべての機能が永久に使えます。基本モニターは広告なしで無料です。</string>
+    <string name="paywall_feature_1">カスタム充電上限アラーム（80%通知など）</string>
+    <string name="paywall_feature_2">急速充電中の高温安全アラーム</string>
+    <string name="paywall_feature_3">電力・温度インタラクティブ履歴カーブ</string>
+    <string name="paywall_feature_4">ドットマトリクス、7セグ、アナログ計、5色のProテーマ</string>
+    <string name="paywall_buy_with_price">買い切り解除 · %1$s</string>
+    <string name="paywall_buy_default">買い切り解除</string>
+
+    <string name="billing_purchased">LiveWatt Pro が解除されました！</string>
+    <string name="billing_restored">購入情報を復元しました。</string>
+    <string name="billing_nothing_to_restore">復元できる購入が見つかりませんでした。</string>
+    <string name="billing_pending">購入確認を待っています。</string>
+    <string name="billing_unavailable">現在 Google Play 決済を利用できません。</string>
+</resources>

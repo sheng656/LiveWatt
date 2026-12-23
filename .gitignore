@@ -1,0 +1,27 @@
+# Gradle & Build
+.gradle/
+build/
+app/build/
+.cxx/
+captures/
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# IDE & Local config
+.idea/
+local.properties
+*.iml
+.DS_Store
+Thumbs.db
+
+# Signing & Secrets
+*.jks
+*.keystore
+signing.properties
+keystore.properties
+
+# Kotlin / Java
+hs_err_pid*
+replay_pid*

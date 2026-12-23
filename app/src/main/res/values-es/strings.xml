@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LiveWatt</string>
+
+    <string name="nav_themes">Temas</string>
+    <string name="nav_history">Historial</string>
+    <string name="nav_alarms">Alarmas</string>
+    <string name="nav_settings">Ajustes</string>
+    <string name="action_back">Atrás</string>
+    <string name="action_dismiss">Descartar</string>
+    <string name="action_stop">Detener</string>
+    <string name="action_delete">Eliminar</string>
+
+    <string name="tier_idle">Reposo</string>
+    <string name="tier_trickle">Lenta</string>
+    <string name="tier_standard">Estándar</string>
+    <string name="tier_fast">Carga rápida</string>
+    <string name="tier_super_fast">Súper rápida</string>
+    <string name="tier_hyper_fast">Hiper carga</string>
+    <string name="plug_battery">Batería</string>
+    <string name="plug_ac">AC</string>
+    <string name="plug_usb">USB</string>
+    <string name="plug_wireless">Inalámbrica</string>
+    <string name="plug_dock">Base</string>
+
+    <string name="metric_current">Corriente</string>
+    <string name="metric_voltage">Voltaje</string>
+    <string name="metric_temp">Temp</string>
+    <string name="metric_peak">Pico</string>
+    <string name="metric_battery">Nivel de batería</string>
+    <string name="peak_inline">PICO %1$.1f W</string>
+    <string name="status_full">CARGA COMPLETA</string>
+    <string name="status_discharging">TOCA PARA MODO INMERSIVO</string>
+
+    <string name="themes_title">Esferas OLED</string>
+    <string name="accent_title">COLOR DE ACENTO</string>
+    <string name="theme_pure_digital">Digital puro</string>
+    <string name="theme_pure_digital_desc">Dígitos minimalistas con gráfica en vivo (Gratis)</string>
+    <string name="theme_dot_matrix">Matriz de puntos</string>
+    <string name="theme_dot_matrix_desc">Matriz LED 5×7 de estilo minimalista</string>
+    <string name="theme_seven_segment">LED 7 segmentos</string>
+    <string name="theme_seven_segment_desc">Display retro inclinado con segmentos tenues</string>
+    <string name="theme_analog_gauge">Medidor analógico</string>
+    <string name="theme_analog_gauge_desc">Tacómetro radial con escala automática y pico</string>
+
+    <string name="history_title">Historial de carga</string>
+    <string name="history_curve_title">CURVA DE POTENCIA Y TEMPERATURA</string>
+    <string name="history_sample_curve">VISTA DE MUESTRA</string>
+    <string name="history_pro_title">Desbloquea todas las curvas</string>
+    <string name="history_pro_desc">Guarda cada sesión localmente con gráficas interactivas de vatios y temperatura.</string>
+    <string name="history_empty">Sin sesiones aún. Activa el monitor en segundo plano o mantén la app abierta al cargar.</string>
+    <string name="history_no_samples">Recopilando datos…</string>
+    <string name="legend_watts">Vatios (W)</string>
+    <string name="legend_temp">Temp</string>
+    <string name="history_drag_hint">Arrastra para inspeccionar</string>
+
+    <string name="alarms_title">Alarmas de batería</string>
+    <string name="alarm_charge_limit_label">Alarma de límite de carga</string>
+    <string name="alarm_charge_limit_desc">Suena al alcanzar tu límite (p. ej., 80 %) para cuidar la batería</string>
+    <string name="alarm_target_level">NIVEL OBJETIVO</string>
+    <string name="alarm_temp_label">Alarma de alta temperatura</string>
+    <string name="alarm_temp_desc">Avisa si la batería se calienta demasiado durante carga rápida</string>
+    <string name="alarm_threshold_temp">UMBRAL DE TEMP</string>
+    <string name="alarm_bg_monitor_title">Monitor en segundo plano</string>
+    <string name="alarm_bg_monitor_desc">Solo se ejecuta al cargar y se detiene automáticamente al desconectar.</string>
+    <string name="alarm_override_silent_title">Ignorar modo silencio</string>
+    <string name="alarm_override_silent_desc">Usa el canal de alarma incluso si el móvil está en silencio</string>
+    <string name="alarm_test_button">Probar sonido de alarma</string>
+    <string name="alarm_test_title">Alarma de prueba LiveWatt</string>
+    <string name="alarm_charge_limit_title">Límite alcanzado: %1$d%%</string>
+    <string name="alarm_charge_limit_body">Desconecta el cargador para prolongar la vida útil.</string>
+    <string name="alarm_high_temp_title">Temperatura alta: %1$s</string>
+    <string name="alarm_high_temp_body">Deja enfriar el teléfono o pausa la carga rápida.</string>
+    <string name="banner_high_temp">¡Batería muy caliente! Toca para silenciar.</string>
+    <string name="banner_charge_limit">¡Llegó al %1$d%%! Desconecta el cargador.</string>
+
+    <string name="channel_monitor_name">Monitor de carga</string>
+    <string name="channel_monitor_desc">Notificación de vatios visible solo mientras carga</string>
+    <string name="channel_alerts_name">Alertas de batería</string>
+    <string name="channel_alerts_desc">Avisos de límite de carga y sobrecalentamiento</string>
+    <string name="monitor_notif_charging">Pico %1$.1f W · Toca para abrir</string>
+    <string name="monitor_notif_waiting">Esperando cargador…</string>
+
+    <string name="settings_title">Ajustes y calibración</string>
+    <string name="section_auto_display">Pantalla automática</string>
+    <string name="section_display">Pantalla</string>
+    <string name="section_calibration">Calibración de hardware</string>
+    <string name="section_privacy">Privacidad y compras</string>
+    <string name="screensaver_guide_desc">Sin permisos especiales: elige LiveWatt en el salvapantallas de Android para mostrar vatios automáticamente.</string>
+    <string name="action_open_screensaver_settings">Abrir ajustes de salvapantallas</string>
+    <string name="auto_launch_title">Inicio instantáneo al conectar</string>
+    <string name="auto_launch_desc_ready">Abre LiveWatt al instante al conectar el cargador.</string>
+    <string name="auto_launch_desc_permission">Opcional: permite \"Mostrar sobre otras apps\" para abrir al instante.</string>
+    <string name="temp_unit_label">Unidad de temperatura</string>
+    <string name="dim_mode_title">Modo nocturno tenue</string>
+    <string name="dim_mode_desc">Reduce el brillo para la mesilla de noche</string>
+    <string name="keep_screen_on_title">Mantener pantalla encendida</string>
+    <string name="keep_screen_on_desc">Evita que se apague incluso sin cargador</string>
+    <string name="calibration_explainer">BatteryManager mide la potencia neta que entra a la celda (V × I), algo menor que la potencia nominal del cargador.</string>
+    <string name="dual_cell_title">Batería de doble celda (2×)</string>
+    <string name="dual_cell_desc">Actívalo si tu OnePlus, OPPO o Xiaomi muestra la mitad</string>
+    <string name="smoothing_title">Suavizado de lectura</string>
+    <string name="smoothing_desc">Filtro EMA para evitar saltos bruscos de dígitos</string>
+    <string name="unit_mode_label">UNIDAD DE CORRIENTE</string>
+    <string name="polarity_mode_label">POLARIDAD</string>
+    <string name="mode_auto">Auto</string>
+    <string name="mode_normal">Normal</string>
+    <string name="mode_inverted">Invertida</string>
+    <string name="privacy_pledge_title">100 % sin conexión · Cero datos</string>
+    <string name="privacy_pledge_desc">Sin anuncios, sin rastreo, sin permiso de internet. Todo se guarda solo en tu dispositivo.</string>
+    <string name="action_restore_purchases">Restaurar compras</string>
+
+    <string name="pro_active_title">LiveWatt Pro activo</string>
+    <string name="pro_active_desc">Desbloqueado de por vida · ¡Gracias!</string>
+    <string name="pro_banner_title">LiveWatt Pro (de por vida)</string>
+    <string name="pro_banner_desc">Pago único · Sin anuncios · Sin suscripciones</string>
+    <string name="pro_upgrade_short">Desbloquear</string>
+    <string name="pro_unlock_cta">Desbloquear LiveWatt Pro</string>
+    <string name="paywall_badge">COMPRA ÚNICA · SIN SUSCRIPCIÓN</string>
+    <string name="paywall_title">Mejora a LiveWatt Pro</string>
+    <string name="paywall_subtitle">Paga una vez y úsalo para siempre. El monitor base sigue siendo gratis y sin anuncios.</string>
+    <string name="paywall_feature_1">Alarma de límite de carga personalizable (p. ej., 80 %)</string>
+    <string name="paywall_feature_2">Alarma de alta temperatura durante carga rápida</string>
+    <string name="paywall_feature_3">Historial local con curvas de vatios y temperatura</string>
+    <string name="paywall_feature_4">Matriz LED, 7 segmentos, medidor analógico y 5 colores</string>
+    <string name="paywall_buy_with_price">Desbloquear Pro · %1$s</string>
+    <string name="paywall_buy_default">Desbloquear Pro</string>
+
+    <string name="billing_purchased">¡LiveWatt Pro desbloqueado!</string>
+    <string name="billing_restored">Compra restaurada.</string>
+    <string name="billing_nothing_to_restore">No se encontraron compras previas.</string>
+    <string name="billing_pending">Compra pendiente de confirmación.</string>
+    <string name="billing_unavailable">Google Play Billing no está disponible ahora.</string>
+</resources>
