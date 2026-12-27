@@ -23,14 +23,17 @@ import com.livewatt.app.billing.BillingManager
 import com.livewatt.app.domain.model.AccentPalette
 import com.livewatt.app.ui.screens.AlarmsScreen
 import com.livewatt.app.ui.screens.DashboardScreen
+import com.livewatt.app.ui.screens.HealthScreen
 import com.livewatt.app.ui.screens.HistoryScreen
 import com.livewatt.app.ui.screens.PaywallSheet
 import com.livewatt.app.ui.screens.SettingsScreen
 import com.livewatt.app.ui.theme.LiveWattTheme
+import com.livewatt.app.widget.WidgetUpdater
 import kotlinx.coroutines.launch
 
 private enum class Screen {
     DASHBOARD,
+    HEALTH,
     HISTORY,
     ALARMS,
     SETTINGS
@@ -53,6 +56,9 @@ class MainActivity : ComponentActivity() {
             val telemetry by container.telemetry.collectAsState()
             val preferences by container.preferencesState.collectAsState()
             val sparkline by container.sessionRecorder.sparklineWatts.collectAsState()
+            val activeSessionStats by container.sessionRecorder.activeSessionStats.collectAsState()
+            val designCapacityInfo by container.designCapacityInfo.collectAsState()
+            val healthSummary by container.batteryHealthSummary.collectAsState()
             val activeAlert by container.alarmController.activeAlert.collectAsState()
             val formattedPrice by container.billingManager.formattedPrice.collectAsState()
             val billingStatus by container.billingManager.statusMessage.collectAsState()
@@ -77,6 +83,7 @@ class MainActivity : ComponentActivity() {
                     tempUnit = preferences.tempUnit,
                     isProUnlocked = preferences.isProUnlocked
                 )
+                WidgetUpdater.updateAll(this@MainActivity, force = false)
             }
 
             // Keep OLED awake while plugged in or user enabled always-on
@@ -136,16 +143,32 @@ class MainActivity : ComponentActivity() {
                         telemetry = telemetry,
                         preferences = preferences,
                         sparklineWatts = sparkline,
+                        activeSessionStats = activeSessionStats,
+                        effectiveCapacityMah = healthSummary.estimatedCapacityMah ?: designCapacityInfo.capacityMah,
                         activeAlert = activeAlert,
                         immersiveMode = immersiveMode,
                         onToggleImmersive = { immersiveMode = !immersiveMode },
                         onSelectTheme = { scope.launch { container.preferencesRepository.setSelectedTheme(it) } },
                         onSelectAccent = { scope.launch { container.preferencesRepository.setAccentPalette(it) } },
+                        onOpenHealth = { currentScreen = Screen.HEALTH },
                         onOpenHistory = { currentScreen = Screen.HISTORY },
                         onOpenAlarms = { currentScreen = Screen.ALARMS },
                         onOpenSettings = { currentScreen = Screen.SETTINGS },
                         onOpenPaywall = { showPaywall = true },
                         onDismissAlert = { container.alarmController.stopAlarm(resetSession = false) }
+                    )
+
+                    Screen.HEALTH -> HealthScreen(
+                        telemetry = telemetry,
+                        preferences = preferences,
+                        designCapacityInfo = designCapacityInfo,
+                        healthSummary = healthSummary,
+                        healthSamplesFlow = container.healthSamples,
+                        activeSessionStats = activeSessionStats,
+                        accentColor = accentColor,
+                        onSetManualDesignCapacity = { scope.launch { container.preferencesRepository.setManualDesignCapacityMah(it) } },
+                        onOpenPaywall = { showPaywall = true },
+                        onBack = { currentScreen = Screen.DASHBOARD }
                     )
 
                     Screen.HISTORY -> HistoryScreen(
@@ -189,6 +212,11 @@ class MainActivity : ComponentActivity() {
                         onSetAutoLaunch = { scope.launch { container.preferencesRepository.setAutoLaunchEnabled(it) } },
                         onSetDimMode = { scope.launch { container.preferencesRepository.setDimScreenMode(it) } },
                         onSetKeepScreenOnAlways = { scope.launch { container.preferencesRepository.setKeepScreenOnAlways(it) } },
+                        onSetTierColorEnabled = { scope.launch { container.preferencesRepository.setTierColorEnabled(it) } },
+                        onSetClockOverlayEnabled = { scope.launch { container.preferencesRepository.setClockOverlayEnabled(it) } },
+                        onSetClockShowSeconds = { scope.launch { container.preferencesRepository.setClockShowSeconds(it) } },
+                        onSetClockPosition = { scope.launch { container.preferencesRepository.setClockPosition(it) } },
+                        onSetClockScale = { scope.launch { container.preferencesRepository.setClockScale(it) } },
                         onRestorePurchases = { container.billingManager.queryExistingPurchases(showRestoreFeedback = true) },
                         onOpenPaywall = { showPaywall = true },
                         onBack = { currentScreen = Screen.DASHBOARD }

@@ -18,6 +18,7 @@ import com.livewatt.app.domain.model.BatteryTelemetry
 import com.livewatt.app.domain.model.TempUnit
 import com.livewatt.app.domain.model.formatTemperature
 import com.livewatt.app.domain.model.tempUnitSymbol
+import com.livewatt.app.widget.WidgetUpdater
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 import java.util.Locale
@@ -56,6 +57,7 @@ class ChargingMonitorService : LifecycleService() {
                         tempUnit = preferences.tempUnit,
                         isProUnlocked = preferences.isProUnlocked
                     )
+                    WidgetUpdater.updateAll(this@ChargingMonitorService, force = false)
 
                     val manager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
                     runCatching {

@@ -7,6 +7,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import com.livewatt.app.R
+import com.livewatt.app.domain.model.AccentPalette
 import com.livewatt.app.domain.model.BatteryTelemetry
 import com.livewatt.app.domain.model.ChargeTier
 import com.livewatt.app.domain.model.DialTheme
@@ -14,8 +15,36 @@ import com.livewatt.app.domain.model.PlugSource
 import com.livewatt.app.domain.model.TempUnit
 import com.livewatt.app.domain.model.formatTemperature
 import com.livewatt.app.domain.model.tempUnitSymbol
+import com.livewatt.app.ui.theme.OledColors
 import java.util.Locale
 import kotlin.math.abs
+
+/**
+ * Resolves semantic charging tier coloring when enabled on the default palette (or when
+ * overheating), while letting Pro custom accent palettes remain respected during normal charging.
+ */
+fun resolveDialAccentColor(
+    telemetry: BatteryTelemetry,
+    accentPalette: AccentPalette,
+    isProUnlocked: Boolean,
+    tierColorEnabled: Boolean
+): Color {
+    val effectivePalette = if (accentPalette.isPro && !isProUnlocked) {
+        AccentPalette.PURE_WHITE
+    } else {
+        accentPalette
+    }
+    if (!tierColorEnabled) return Color(effectivePalette.hexColor)
+    if (telemetry.temperatureC >= 40.0) return OledColors.DangerRed
+    if (effectivePalette != AccentPalette.PURE_WHITE) return Color(effectivePalette.hexColor)
+
+    return when (telemetry.chargeTier) {
+        ChargeTier.IDLE, ChargeTier.TRICKLE -> Color(0xFFB0B0B0)
+        ChargeTier.STANDARD, ChargeTier.FAST -> Color(0xFFFFB020)
+        ChargeTier.SUPER_FAST -> Color(0xFF32D2FF)
+        ChargeTier.HYPER_FAST -> Color(0xFF34C759)
+    }
+}
 
 @Composable
 fun DialRenderer(

@@ -15,6 +15,7 @@ object DebugSimulator {
 
     val overrideSnapshot: StateFlow<RawBatterySnapshot?> = MutableStateFlow(null).asStateFlow()
     val proOverride: StateFlow<Boolean?> = MutableStateFlow(null).asStateFlow()
+    val designCapacityOverrideMah: StateFlow<Int?> = MutableStateFlow(null).asStateFlow()
 }
 
 @Composable

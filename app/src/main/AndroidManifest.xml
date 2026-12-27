@@ -77,6 +77,42 @@
             </intent-filter>
         </receiver>
 
+        <receiver
+            android:name=".widget.MinimalWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_minimal_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_minimal_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.DashboardWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_dashboard_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_dashboard_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.DotMatrixWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_dotmatrix_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_dotmatrix_info" />
+        </receiver>
+
         <!-- Remove transitive datatransport background components so no Uploader runs without network permissions -->
         <service
             android:name="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery"

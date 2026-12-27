@@ -1,6 +1,8 @@
 package com.livewatt.app.ui.screens
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.BorderStroke
@@ -27,6 +29,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Alarm
+import androidx.compose.material.icons.outlined.BatteryChargingFull
 import androidx.compose.material.icons.outlined.History
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.Palette
@@ -42,6 +45,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -50,19 +54,28 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.livewatt.app.R
 import com.livewatt.app.domain.AlarmEvent
+import com.livewatt.app.domain.ChargeEtaCalculator
 import com.livewatt.app.domain.model.AccentPalette
+import com.livewatt.app.domain.model.ActiveSessionStats
 import com.livewatt.app.domain.model.AppPreferences
 import com.livewatt.app.domain.model.BatteryTelemetry
+import com.livewatt.app.domain.model.ClockPosition
+import com.livewatt.app.domain.model.ClockScale
 import com.livewatt.app.domain.model.DialTheme
+import com.livewatt.app.ui.components.ClockOverlay
 import com.livewatt.app.ui.components.oledBurnInShift
 import com.livewatt.app.ui.dials.DialRenderer
+import com.livewatt.app.ui.dials.resolveDialAccentColor
 import com.livewatt.app.ui.theme.OledColors
+import java.util.Locale
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -70,11 +83,14 @@ fun DashboardScreen(
     telemetry: BatteryTelemetry,
     preferences: AppPreferences,
     sparklineWatts: List<Float>,
+    activeSessionStats: ActiveSessionStats,
+    effectiveCapacityMah: Double?,
     activeAlert: AlarmEvent,
     immersiveMode: Boolean,
     onToggleImmersive: () -> Unit,
     onSelectTheme: (DialTheme) -> Unit,
     onSelectAccent: (AccentPalette) -> Unit,
+    onOpenHealth: () -> Unit,
     onOpenHistory: () -> Unit,
     onOpenAlarms: () -> Unit,
     onOpenSettings: () -> Unit,
@@ -88,12 +104,36 @@ fun DashboardScreen(
     } else {
         preferences.selectedTheme
     }
-    val effectiveAccent = if (preferences.accentPalette.isPro && !preferences.isProUnlocked) {
-        AccentPalette.PURE_WHITE
-    } else {
-        preferences.accentPalette
+    val accentColor = resolveDialAccentColor(
+        telemetry = telemetry,
+        accentPalette = preferences.accentPalette,
+        isProUnlocked = preferences.isProUnlocked,
+        tierColorEnabled = preferences.tierColorEnabled
+    )
+
+    // Subtle one-shot pulse animation whenever charger transitions from unplugged to plugged in
+    val pulseScale = remember { Animatable(1f) }
+    var prevCharging by remember { mutableStateOf(telemetry.isCharging) }
+    LaunchedEffect(telemetry.isCharging) {
+        if (!prevCharging && telemetry.isCharging) {
+            pulseScale.snapTo(0.96f)
+            pulseScale.animateTo(1.03f, animationSpec = tween(220))
+            pulseScale.animateTo(1f, animationSpec = tween(320))
+        }
+        prevCharging = telemetry.isCharging
     }
-    val accentColor = Color(effectiveAccent.hexColor)
+
+    val etaToFull = ChargeEtaCalculator.estimateMinutesToTarget(telemetry, 100, effectiveCapacityMah)
+    val customTarget = preferences.alarms.chargeLimitPercent.coerceIn(50, 99)
+    val etaToCustom = if (preferences.isProUnlocked) {
+        ChargeEtaCalculator.estimateMinutesToTarget(telemetry, customTarget, effectiveCapacityMah)
+    } else {
+        null
+    }
+
+    val clockPosition = if (preferences.isProUnlocked) preferences.clockPosition else ClockPosition.TOP
+    val clockScale = if (preferences.isProUnlocked) preferences.clockScale else ClockScale.SMALL
+    val clockShowSeconds = preferences.isProUnlocked && preferences.clockShowSeconds
 
     Box(
         modifier = Modifier
@@ -112,6 +152,10 @@ fun DashboardScreen(
                 .navigationBarsPadding()
                 .padding(bottom = if (immersiveMode) 0.dp else 72.dp)
                 .oledBurnInShift(enabled = telemetry.isCharging || immersiveMode)
+                .graphicsLayer {
+                    scaleX = pulseScale.value
+                    scaleY = pulseScale.value
+                }
         ) {
             DialRenderer(
                 theme = effectiveTheme,
@@ -121,6 +165,42 @@ fun DashboardScreen(
                 sparklineWatts = sparklineWatts,
                 dimMode = preferences.dimScreenMode
             )
+
+            if (preferences.clockOverlayEnabled) {
+                ClockOverlay(
+                    showSeconds = clockShowSeconds,
+                    scale = clockScale,
+                    color = if (preferences.dimScreenMode) Color(0xFF5A5A5A) else Color(0xFF9A9A9A),
+                    modifier = Modifier
+                        .align(
+                            if (clockPosition == ClockPosition.TOP) Alignment.TopCenter else Alignment.BottomCenter
+                        )
+                        .padding(
+                            top = if (clockPosition == ClockPosition.TOP) 10.dp else 0.dp,
+                            bottom = if (clockPosition == ClockPosition.BOTTOM) 18.dp else 0.dp
+                        )
+                )
+            }
+
+            if (telemetry.isCharging && !immersiveMode && (etaToFull != null || activeSessionStats.chargedMah >= 1.0)) {
+                val parts = buildList {
+                    if (etaToCustom != null) add("→${customTarget}% ${ChargeEtaCalculator.formatMinutes(etaToCustom)}")
+                    if (etaToFull != null) add("→100% ${ChargeEtaCalculator.formatMinutes(etaToFull)}")
+                    if (activeSessionStats.chargedMah >= 1.0) {
+                        add(String.format(Locale.US, "+%.0f mAh", activeSessionStats.chargedMah))
+                    }
+                }
+                if (parts.isNotEmpty()) {
+                    Text(
+                        text = parts.joinToString("  ·  "),
+                        style = MaterialTheme.typography.labelSmall.copy(fontFamily = FontFamily.Monospace),
+                        color = if (preferences.dimScreenMode) Color(0xFF555555) else Color(0xFF8A8A8A),
+                        modifier = Modifier
+                            .align(Alignment.BottomCenter)
+                            .padding(bottom = 2.dp)
+                    )
+                }
+            }
         }
 
         // Active alarm banner floating cleanly over the top
@@ -193,7 +273,7 @@ fun DashboardScreen(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 12.dp, vertical = 8.dp),
+                        .padding(horizontal = 6.dp, vertical = 8.dp),
                     horizontalArrangement = Arrangement.SpaceEvenly,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -201,6 +281,11 @@ fun DashboardScreen(
                         icon = Icons.Outlined.Palette,
                         label = stringResource(R.string.nav_themes),
                         onClick = { showThemeSheet = true }
+                    )
+                    NavBarItem(
+                        icon = Icons.Outlined.BatteryChargingFull,
+                        label = stringResource(R.string.nav_health),
+                        onClick = onOpenHealth
                     )
                     NavBarItem(
                         icon = Icons.Outlined.History,
@@ -265,7 +350,7 @@ private fun NavBarItem(
         modifier = Modifier
             .clip(RoundedCornerShape(14.dp))
             .clickable(onClick = onClick)
-            .padding(horizontal = 14.dp, vertical = 6.dp)
+            .padding(horizontal = 8.dp, vertical = 6.dp)
     ) {
         Icon(
             imageVector = icon,

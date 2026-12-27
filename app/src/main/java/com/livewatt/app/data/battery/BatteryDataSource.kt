@@ -106,6 +106,40 @@ class BatteryDataSource(
             else -> BatteryHealthStatus.UNKNOWN
         }
 
+        val cycleCount = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            intent?.getIntExtra(BatteryManager.EXTRA_CYCLE_COUNT, -1)?.takeIf { it >= 0 }
+        } else {
+            null
+        }
+
+        val chargingStatusCode = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            intent?.getIntExtra(BatteryManager.EXTRA_CHARGING_STATUS, -1)?.takeIf { it >= 0 }
+        } else {
+            null
+        }
+
+        val capacityLevelCode = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA) {
+            intent?.getIntExtra(BatteryManager.EXTRA_CAPACITY_LEVEL, -1)?.takeIf { it >= 0 }
+        } else {
+            null
+        }
+
+        val chargeCounterUah = batteryManager
+            .getLongProperty(BatteryManager.BATTERY_PROPERTY_CHARGE_COUNTER)
+            .takeIf { it > 0L && it != Long.MIN_VALUE }
+
+        val energyCounterNwh = batteryManager
+            .getLongProperty(BatteryManager.BATTERY_PROPERTY_ENERGY_COUNTER)
+            .takeIf { it > 0L && it != Long.MIN_VALUE }
+
+        val systemChargeTimeMs = if (isCharging && Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            runCatching { batteryManager.computeChargeTimeRemaining() }
+                .getOrNull()
+                ?.takeIf { it > 0L }
+        } else {
+            null
+        }
+
         return RawBatterySnapshot(
             timestampMillis = System.currentTimeMillis(),
             currentNowRaw = currentNow,
@@ -116,7 +150,13 @@ class BatteryDataSource(
             isCharging = isCharging,
             isFull = isFull,
             plugSource = plugSource,
-            health = health
+            health = health,
+            cycleCount = cycleCount,
+            chargeCounterUah = chargeCounterUah,
+            energyCounterNwh = energyCounterNwh,
+            systemChargeTimeRemainingMs = systemChargeTimeMs,
+            chargingStatusCode = chargingStatusCode,
+            capacityLevelCode = capacityLevelCode
         )
     }
 

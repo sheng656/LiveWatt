@@ -14,6 +14,9 @@ interface ChargingDao {
     @Query("SELECT * FROM charging_samples WHERE sessionId = :sessionId ORDER BY timestampMillis ASC")
     fun observeSamplesForSession(sessionId: Long): Flow<List<ChargingSampleEntity>>
 
+    @Query("SELECT * FROM battery_health_samples ORDER BY recordedAtMillis DESC")
+    fun observeHealthSamples(): Flow<List<BatteryHealthSampleEntity>>
+
     @Insert
     suspend fun insertSession(session: ChargingSessionEntity): Long
 
@@ -26,11 +29,20 @@ interface ChargingDao {
     @Insert
     suspend fun insertSamples(samples: List<ChargingSampleEntity>)
 
+    @Insert
+    suspend fun insertHealthSample(sample: BatteryHealthSampleEntity): Long
+
+    @Insert
+    suspend fun insertHealthSamples(samples: List<BatteryHealthSampleEntity>)
+
     @Query("DELETE FROM charging_sessions WHERE id = :sessionId")
     suspend fun deleteSession(sessionId: Long)
 
     @Query("DELETE FROM charging_sessions")
     suspend fun deleteAllSessions()
+
+    @Query("DELETE FROM battery_health_samples")
+    suspend fun deleteAllHealthSamples()
 
     @Query(
         """
@@ -43,4 +55,16 @@ interface ChargingDao {
         """
     )
     suspend fun pruneOldSessions(keepCount: Int = 100)
+
+    @Query(
+        """
+        DELETE FROM battery_health_samples
+        WHERE id NOT IN (
+            SELECT id FROM battery_health_samples
+            ORDER BY recordedAtMillis DESC
+            LIMIT :keepCount
+        )
+        """
+    )
+    suspend fun pruneOldHealthSamples(keepCount: Int = 60)
 }

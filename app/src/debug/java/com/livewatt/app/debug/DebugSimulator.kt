@@ -25,6 +25,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.livewatt.app.AppContainer
+import com.livewatt.app.data.db.BatteryHealthSampleEntity
 import com.livewatt.app.data.db.ChargingSampleEntity
 import com.livewatt.app.data.db.ChargingSessionEntity
 import com.livewatt.app.domain.model.BatteryHealthStatus
@@ -48,14 +49,22 @@ object DebugSimulator {
     private val _proOverride = MutableStateFlow<Boolean?>(null)
     val proOverride: StateFlow<Boolean?> = _proOverride.asStateFlow()
 
+    private val _designCapacityOverrideMah = MutableStateFlow<Int?>(null)
+    val designCapacityOverrideMah: StateFlow<Int?> = _designCapacityOverrideMah.asStateFlow()
+
     fun setProOverride(enabled: Boolean?) {
         _proOverride.value = enabled
     }
 
-    fun simulateCharging(wattsTarget: Double, levelPercent: Int = 62, tempTenthsC: Int = 348) {
-        // Compute current in µA assuming ~4.15V cell voltage
+    fun simulateCharging(
+        wattsTarget: Double,
+        levelPercent: Int = 62,
+        tempTenthsC: Int = 348,
+        cycleCount: Int? = 342
+    ) {
         val voltageMv = 4150
         val currentUa = ((wattsTarget / 4.15) * 1_000_000.0).toLong()
+        val designMah = _designCapacityOverrideMah.value ?: 5000
         _overrideSnapshot.value = RawBatterySnapshot(
             timestampMillis = System.currentTimeMillis(),
             currentNowRaw = currentUa,
@@ -66,12 +75,26 @@ object DebugSimulator {
             isCharging = true,
             isFull = levelPercent >= 100,
             plugSource = PlugSource.AC,
-            health = if (tempTenthsC >= 420) BatteryHealthStatus.OVERHEAT else BatteryHealthStatus.GOOD
+            health = if (tempTenthsC >= 420) BatteryHealthStatus.OVERHEAT else BatteryHealthStatus.GOOD,
+            cycleCount = cycleCount,
+            chargeCounterUah = (designMah * (levelPercent / 100.0) * 1000.0).toLong(),
+            systemChargeTimeRemainingMs = if (levelPercent < 100) ((100 - levelPercent) * 65_000L) else null
         )
+    }
+
+    fun simulateHealthProfile(designMah: Int = 5000, cycleCount: Int = 342) {
+        _designCapacityOverrideMah.value = designMah
+        val existing = _overrideSnapshot.value
+        if (existing != null) {
+            _overrideSnapshot.value = existing.copy(cycleCount = cycleCount)
+        } else {
+            simulateCharging(wattsTarget = 45.0, levelPercent = 64, tempTenthsC = 352, cycleCount = cycleCount)
+        }
     }
 
     fun clearSimulation() {
         _overrideSnapshot.value = null
+        _designCapacityOverrideMah.value = null
     }
 
     suspend fun seedSampleSessions(container: AppContainer) {
@@ -94,7 +117,10 @@ object DebugSimulator {
                     peakWatts = peakW,
                     avgWatts = peakW * 0.64,
                     peakTempC = 39.2,
-                    plugSource = "AC"
+                    plugSource = "AC",
+                    chargedMah = ((range.second - range.first) * 46.0),
+                    estimatedCapacityMah = 4680.0,
+                    durationMillis = durationMs
                 )
             )
             val samples = (0 until points).map { idx ->
@@ -119,6 +145,24 @@ object DebugSimulator {
             }
             container.chargingDao.insertSamples(samples)
         }
+    }
+
+    suspend fun seedHealthSamples(container: AppContainer) {
+        _designCapacityOverrideMah.value = 5000
+        val now = System.currentTimeMillis()
+        val points = listOf(4820.0, 4790.0, 4755.0, 4720.0, 4695.0, 4675.0)
+        val entities = points.mapIndexed { idx, cap ->
+            val daysAgo = (points.size - 1 - idx) * 20L
+            BatteryHealthSampleEntity(
+                recordedAtMillis = now - daysAgo * 86_400_000L,
+                estimatedCapacityMah = cap,
+                designCapacityMah = 5000.0,
+                healthPercent = (cap / 5000.0) * 100.0,
+                deltaLevelPercent = 42 + idx * 3,
+                source = "CHARGE_COUNTER"
+            )
+        }
+        container.chargingDao.insertHealthSamples(entities)
     }
 }
 
@@ -172,6 +216,10 @@ fun DebugSimulatorSection(container: AppContainer) {
                 SimChip("90W") { DebugSimulator.simulateCharging(90.0, levelPercent = 41, tempTenthsC = 382) }
                 SimChip("43°C Hot") { DebugSimulator.simulateCharging(36.0, levelPercent = 72, tempTenthsC = 432) }
                 SimChip("81% Limit") { DebugSimulator.simulateCharging(22.0, levelPercent = 81, tempTenthsC = 345) }
+                SimChip("Health 342 cyc") { DebugSimulator.simulateHealthProfile(designMah = 5000, cycleCount = 342) }
+                SimChip("Seed Health") {
+                    scope.launch { DebugSimulator.seedHealthSamples(container) }
+                }
                 SimChip("Seed History") {
                     scope.launch { DebugSimulator.seedSampleSessions(container) }
                 }

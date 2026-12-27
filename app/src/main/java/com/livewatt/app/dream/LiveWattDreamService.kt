@@ -4,11 +4,14 @@ import android.service.dreams.DreamService
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.LifecycleRegistry
@@ -22,9 +25,13 @@ import androidx.savedstate.SavedStateRegistryOwner
 import androidx.savedstate.setViewTreeSavedStateRegistryOwner
 import com.livewatt.app.LiveWattApp
 import com.livewatt.app.domain.model.AccentPalette
+import com.livewatt.app.domain.model.ClockPosition
+import com.livewatt.app.domain.model.ClockScale
 import com.livewatt.app.domain.model.DialTheme
+import com.livewatt.app.ui.components.ClockOverlay
 import com.livewatt.app.ui.components.oledBurnInShift
 import com.livewatt.app.ui.dials.DialRenderer
+import com.livewatt.app.ui.dials.resolveDialAccentColor
 import com.livewatt.app.ui.theme.LiveWattTheme
 
 /**
@@ -70,6 +77,16 @@ class LiveWattDreamService : DreamService() {
                     preferences.accentPalette
                 }
 
+                val accentColor = resolveDialAccentColor(
+                    telemetry = telemetry,
+                    accentPalette = preferences.accentPalette,
+                    isProUnlocked = preferences.isProUnlocked,
+                    tierColorEnabled = preferences.tierColorEnabled
+                )
+                val clockPosition = if (preferences.isProUnlocked) preferences.clockPosition else ClockPosition.TOP
+                val clockScale = if (preferences.isProUnlocked) preferences.clockScale else ClockScale.SMALL
+                val clockShowSeconds = preferences.isProUnlocked && preferences.clockShowSeconds
+
                 LiveWattTheme(accentPalette = effectiveAccent) {
                     Box(
                         modifier = Modifier
@@ -81,10 +98,25 @@ class LiveWattDreamService : DreamService() {
                             theme = effectiveTheme,
                             telemetry = telemetry,
                             tempUnit = preferences.tempUnit,
-                            accentColor = Color(effectiveAccent.hexColor),
+                            accentColor = accentColor,
                             sparklineWatts = sparkline,
                             dimMode = preferences.dimScreenMode
                         )
+                        if (preferences.clockOverlayEnabled) {
+                            ClockOverlay(
+                                showSeconds = clockShowSeconds,
+                                scale = clockScale,
+                                color = if (preferences.dimScreenMode) Color(0xFF5A5A5A) else Color(0xFF9A9A9A),
+                                modifier = Modifier
+                                    .align(
+                                        if (clockPosition == ClockPosition.TOP) Alignment.TopCenter else Alignment.BottomCenter
+                                    )
+                                    .padding(
+                                        top = if (clockPosition == ClockPosition.TOP) 18.dp else 0.dp,
+                                        bottom = if (clockPosition == ClockPosition.BOTTOM) 18.dp else 0.dp
+                                    )
+                            )
+                        }
                     }
                 }
             }

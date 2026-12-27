@@ -48,6 +48,8 @@ import com.livewatt.app.BuildConfig
 import com.livewatt.app.R
 import com.livewatt.app.debug.DebugSimulatorSection
 import com.livewatt.app.domain.model.AppPreferences
+import com.livewatt.app.domain.model.ClockPosition
+import com.livewatt.app.domain.model.ClockScale
 import com.livewatt.app.domain.model.PolarityMode
 import com.livewatt.app.domain.model.TempUnit
 import com.livewatt.app.domain.model.UnitMode
@@ -67,6 +69,11 @@ fun SettingsScreen(
     onSetAutoLaunch: (Boolean) -> Unit,
     onSetDimMode: (Boolean) -> Unit,
     onSetKeepScreenOnAlways: (Boolean) -> Unit,
+    onSetTierColorEnabled: (Boolean) -> Unit,
+    onSetClockOverlayEnabled: (Boolean) -> Unit,
+    onSetClockShowSeconds: (Boolean) -> Unit,
+    onSetClockPosition: (ClockPosition) -> Unit,
+    onSetClockScale: (ClockScale) -> Unit,
     onRestorePurchases: () -> Unit,
     onOpenPaywall: () -> Unit,
     onBack: () -> Unit
@@ -221,6 +228,66 @@ fun SettingsScreen(
                     checked = preferences.keepScreenOnAlways,
                     onCheckedChange = onSetKeepScreenOnAlways
                 )
+                SwitchSettingRow(
+                    title = stringResource(R.string.tier_color_title),
+                    subtitle = stringResource(R.string.tier_color_desc),
+                    checked = preferences.tierColorEnabled,
+                    onCheckedChange = onSetTierColorEnabled
+                )
+                SwitchSettingRow(
+                    title = stringResource(R.string.clock_overlay_title),
+                    subtitle = stringResource(R.string.clock_overlay_desc),
+                    checked = preferences.clockOverlayEnabled,
+                    onCheckedChange = onSetClockOverlayEnabled
+                )
+                if (preferences.clockOverlayEnabled) {
+                    val isPro = preferences.isProUnlocked
+                    SwitchSettingRow(
+                        title = stringResource(R.string.clock_seconds_title) + if (isPro) "" else " (PRO)",
+                        subtitle = stringResource(R.string.clock_seconds_desc),
+                        checked = preferences.clockShowSeconds && isPro,
+                        onCheckedChange = { enabled ->
+                            if (isPro) onSetClockShowSeconds(enabled) else onOpenPaywall()
+                        }
+                    )
+                    Text(
+                        text = stringResource(R.string.clock_position_label) + if (isPro) "" else " (PRO)",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = OledColors.TextSecondary
+                    )
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        ClockPosition.entries.forEach { pos ->
+                            SelectableChip(
+                                label = when (pos) {
+                                    ClockPosition.TOP -> stringResource(R.string.clock_pos_top)
+                                    ClockPosition.BOTTOM -> stringResource(R.string.clock_pos_bottom)
+                                },
+                                selected = preferences.clockPosition == pos && (isPro || pos == ClockPosition.TOP),
+                                accentColor = accentColor,
+                                onClick = { if (isPro) onSetClockPosition(pos) else onOpenPaywall() }
+                            )
+                        }
+                    }
+                    Text(
+                        text = stringResource(R.string.clock_scale_label) + if (isPro) "" else " (PRO)",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = OledColors.TextSecondary
+                    )
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        ClockScale.entries.forEach { scale ->
+                            SelectableChip(
+                                label = when (scale) {
+                                    ClockScale.SMALL -> stringResource(R.string.clock_scale_small)
+                                    ClockScale.MEDIUM -> stringResource(R.string.clock_scale_medium)
+                                    ClockScale.LARGE -> stringResource(R.string.clock_scale_large)
+                                },
+                                selected = preferences.clockScale == scale && (isPro || scale == ClockScale.SMALL),
+                                accentColor = accentColor,
+                                onClick = { if (isPro) onSetClockScale(scale) else onOpenPaywall() }
+                            )
+                        }
+                    }
+                }
             }
 
             // Hardware calibration

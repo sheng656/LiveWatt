@@ -50,6 +50,17 @@ enum class TempUnit {
     FAHRENHEIT
 }
 
+enum class ClockPosition {
+    TOP,
+    BOTTOM
+}
+
+enum class ClockScale {
+    SMALL,
+    MEDIUM,
+    LARGE
+}
+
 enum class BatteryHealthStatus {
     GOOD,
     OVERHEAT,
@@ -57,6 +68,19 @@ enum class BatteryHealthStatus {
     OVER_VOLTAGE,
     COLD,
     UNKNOWN
+}
+
+enum class DesignCapacitySource {
+    MANUAL,
+    POWER_PROFILE,
+    UNAVAILABLE
+}
+
+enum class HealthConfidence {
+    NONE,
+    LOW,
+    MEDIUM,
+    HIGH
 }
 
 data class RawBatterySnapshot(
@@ -69,7 +93,13 @@ data class RawBatterySnapshot(
     val isCharging: Boolean = false,
     val isFull: Boolean = false,
     val plugSource: PlugSource = PlugSource.NONE,
-    val health: BatteryHealthStatus = BatteryHealthStatus.UNKNOWN
+    val health: BatteryHealthStatus = BatteryHealthStatus.UNKNOWN,
+    val cycleCount: Int? = null,
+    val chargeCounterUah: Long? = null,
+    val energyCounterNwh: Long? = null,
+    val systemChargeTimeRemainingMs: Long? = null,
+    val chargingStatusCode: Int? = null,
+    val capacityLevelCode: Int? = null
 )
 
 data class BatteryTelemetry(
@@ -87,7 +117,37 @@ data class BatteryTelemetry(
     val chargeTier: ChargeTier = ChargeTier.IDLE,
     val health: BatteryHealthStatus = BatteryHealthStatus.UNKNOWN,
     val detectedUnitWasMicroamps: Boolean = true,
-    val polarityWasInverted: Boolean = false
+    val polarityWasInverted: Boolean = false,
+    val cycleCount: Int? = null,
+    val chargeCounterUah: Long? = null,
+    val energyCounterNwh: Long? = null,
+    val systemChargeTimeRemainingMs: Long? = null,
+    val chargingStatusCode: Int? = null,
+    val capacityLevelCode: Int? = null
+)
+
+data class DesignCapacityInfo(
+    val capacityMah: Double?,
+    val source: DesignCapacitySource
+)
+
+data class BatteryHealthSummary(
+    val estimatedCapacityMah: Double?,
+    val designCapacityMah: Double?,
+    val healthPercent: Double?,
+    val sampleCount: Int,
+    val confidence: HealthConfidence
+)
+
+data class ActiveSessionStats(
+    val isActive: Boolean = false,
+    val chargedMah: Double = 0.0,
+    val durationMillis: Long = 0L,
+    val avgWatts: Double = 0.0,
+    val peakWatts: Double = 0.0,
+    val peakTempC: Double = 0.0,
+    val startLevel: Int = 0,
+    val currentLevel: Int = 0
 )
 
 data class CalibrationSettings(
@@ -115,7 +175,13 @@ data class AppPreferences(
     val autoLaunchEnabled: Boolean = false,
     val dimScreenMode: Boolean = false,
     val keepScreenOnAlways: Boolean = false,
-    val isProUnlocked: Boolean = false
+    val isProUnlocked: Boolean = false,
+    val manualDesignCapacityMah: Int? = null,
+    val tierColorEnabled: Boolean = true,
+    val clockOverlayEnabled: Boolean = true,
+    val clockShowSeconds: Boolean = false,
+    val clockPosition: ClockPosition = ClockPosition.TOP,
+    val clockScale: ClockScale = ClockScale.SMALL
 )
 
 fun formatTemperature(tempC: Double, unit: TempUnit): Double = when (unit) {

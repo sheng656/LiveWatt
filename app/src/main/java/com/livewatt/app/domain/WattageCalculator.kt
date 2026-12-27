@@ -105,7 +105,13 @@ class WattageCalculator(
             chargeTier = chargeTier,
             health = raw.health,
             detectedUnitWasMicroamps = unitIsMicroamps,
-            polarityWasInverted = invertPolarity
+            polarityWasInverted = invertPolarity,
+            cycleCount = raw.cycleCount,
+            chargeCounterUah = raw.chargeCounterUah,
+            energyCounterNwh = raw.energyCounterNwh,
+            systemChargeTimeRemainingMs = raw.systemChargeTimeRemainingMs,
+            chargingStatusCode = raw.chargingStatusCode,
+            capacityLevelCode = raw.capacityLevelCode
         )
     }
 

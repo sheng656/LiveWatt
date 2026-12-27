@@ -141,4 +141,71 @@
     <string name="billing_nothing_to_restore">No previous Pro purchase found.</string>
     <string name="billing_pending">Purchase pending confirmation.</string>
     <string name="billing_unavailable">Google Play Billing unavailable right now.</string>
+
+    <!-- v1.1 Health, Clock, Tier Color & Widgets -->
+    <string name="nav_health">Health</string>
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_auto">Auto</string>
+
+    <string name="health_title">Battery Health</string>
+    <string name="health_section_native">System Battery Info</string>
+    <string name="health_section_session">Current Session</string>
+    <string name="health_section_estimate">Capacity &amp; Health Estimate</string>
+    <string name="health_status_label">Health Status</string>
+    <string name="health_cycles_label">Cycle Count</string>
+    <string name="health_not_reported">Not reported by OS</string>
+    <string name="health_design_capacity_label">Design Capacity</string>
+    <string name="health_source_manual">Manual override</string>
+    <string name="health_source_system">System PowerProfile</string>
+    <string name="health_source_unset">Not set</string>
+    <string name="health_tap_to_set">Set mAh</string>
+    <string name="health_edit_capacity">Edit Design Capacity</string>
+    <string name="health_edit_capacity_hint">Enter your battery rated capacity (500–20000 mAh) for more accurate health % estimation.</string>
+    <string name="health_charge_counter_label">Remaining Charge</string>
+    <string name="health_eta_full_label">ETA to 100%</string>
+    <string name="health_eta_target_label">ETA to %1$d%%</string>
+    <string name="health_session_idle">Plug in a charger to track live mAh gained, elapsed time, and average wattage.</string>
+    <string name="health_stat_charged_mah">Added</string>
+    <string name="health_stat_elapsed">Elapsed</string>
+    <string name="health_stat_avg_w">Avg</string>
+    <string name="health_stat_peak_temp">Peak Temp</string>
+    <string name="health_estimated_cap_value">Est. %1$.0f mAh full capacity</string>
+    <string name="health_need_more_sessions">Complete a ≥20% charge session to estimate</string>
+    <string name="health_estimate_disclaimer">Estimated from CHARGE_COUNTER deltas or current integration over sessions spanning ≥20% (median of last 5). Hardware readings vary by device.</string>
+    <string name="health_trend_waiting">Needs 2+ valid sessions to plot trend</string>
+    <string name="health_trend_preview">CAPACITY TREND PREVIEW</string>
+    <string name="health_good">Good</string>
+    <string name="health_overheat">Overheat</string>
+    <string name="health_dead">Dead</string>
+    <string name="health_over_voltage">Over Voltage</string>
+    <string name="health_cold">Cold</string>
+    <string name="health_unknown">Unknown</string>
+    <string name="health_conf_none">No samples yet</string>
+    <string name="health_conf_low">Low confidence (%1$d)</string>
+    <string name="health_conf_medium">Medium confidence (%1$d)</string>
+    <string name="health_conf_high">High confidence (%1$d)</string>
+
+    <string name="tier_color_title">Speed Tier Colors</string>
+    <string name="tier_color_desc">Automatically color default white dial by charging speed and overheating status</string>
+    <string name="clock_overlay_title">Minimal Clock Overlay</string>
+    <string name="clock_overlay_desc">Show system 12/24h clock on the pure-black OLED screen</string>
+    <string name="clock_seconds_title">Show Seconds</string>
+    <string name="clock_seconds_desc">Display ticking seconds on the clock overlay</string>
+    <string name="clock_position_label">CLOCK POSITION</string>
+    <string name="clock_pos_top">Top</string>
+    <string name="clock_pos_bottom">Bottom</string>
+    <string name="clock_scale_label">CLOCK SIZE</string>
+    <string name="clock_scale_small">Small</string>
+    <string name="clock_scale_medium">Medium</string>
+    <string name="clock_scale_large">Large</string>
+
+    <string name="widget_minimal_name">LiveWatt Minimal (2×1)</string>
+    <string name="widget_minimal_desc">Pure-black real-time watts, battery %, and temp</string>
+    <string name="widget_dashboard_name">LiveWatt Dashboard (4×2 · Pro)</string>
+    <string name="widget_dashboard_desc">Detailed charging card with ETA, current, voltage, and health</string>
+    <string name="widget_dotmatrix_name">LiveWatt Dot Matrix (2×2 · Pro)</string>
+    <string name="widget_dotmatrix_desc">Minimalist dot-matrix OLED wattage widget</string>
+    <string name="widget_locked_desc">Tap to unlock Pro widgets</string>
+    <string name="widget_locked_short">Tap to unlock</string>
 </resources>

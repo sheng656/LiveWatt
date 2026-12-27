@@ -14,6 +14,8 @@ import com.livewatt.app.domain.model.AccentPalette
 import com.livewatt.app.domain.model.AlarmSettings
 import com.livewatt.app.domain.model.AppPreferences
 import com.livewatt.app.domain.model.CalibrationSettings
+import com.livewatt.app.domain.model.ClockPosition
+import com.livewatt.app.domain.model.ClockScale
 import com.livewatt.app.domain.model.DialTheme
 import com.livewatt.app.domain.model.PolarityMode
 import com.livewatt.app.domain.model.TempUnit
@@ -67,7 +69,13 @@ class PreferencesRepository(private val context: Context) {
                 autoLaunchEnabled = prefs[Keys.AUTO_LAUNCH] ?: false,
                 dimScreenMode = prefs[Keys.DIM_SCREEN] ?: false,
                 keepScreenOnAlways = prefs[Keys.KEEP_SCREEN_ON_ALWAYS] ?: false,
-                isProUnlocked = prefs[Keys.IS_PRO_UNLOCKED] ?: false
+                isProUnlocked = prefs[Keys.IS_PRO_UNLOCKED] ?: false,
+                manualDesignCapacityMah = prefs[Keys.MANUAL_DESIGN_CAPACITY_MAH]?.takeIf { it > 0 },
+                tierColorEnabled = prefs[Keys.TIER_COLOR_ENABLED] ?: true,
+                clockOverlayEnabled = prefs[Keys.CLOCK_OVERLAY_ENABLED] ?: true,
+                clockShowSeconds = prefs[Keys.CLOCK_SHOW_SECONDS] ?: false,
+                clockPosition = enumOrDefault(prefs[Keys.CLOCK_POSITION], ClockPosition.TOP),
+                clockScale = enumOrDefault(prefs[Keys.CLOCK_SCALE], ClockScale.SMALL)
             )
         }
 
@@ -139,6 +147,36 @@ class PreferencesRepository(private val context: Context) {
         context.liveWattDataStore.edit { it[Keys.IS_PRO_UNLOCKED] = unlocked }
     }
 
+    suspend fun setManualDesignCapacityMah(capacityMah: Int?) {
+        context.liveWattDataStore.edit {
+            if (capacityMah == null || capacityMah <= 0) {
+                it.remove(Keys.MANUAL_DESIGN_CAPACITY_MAH)
+            } else {
+                it[Keys.MANUAL_DESIGN_CAPACITY_MAH] = capacityMah.coerceIn(500, 20_000)
+            }
+        }
+    }
+
+    suspend fun setTierColorEnabled(enabled: Boolean) {
+        context.liveWattDataStore.edit { it[Keys.TIER_COLOR_ENABLED] = enabled }
+    }
+
+    suspend fun setClockOverlayEnabled(enabled: Boolean) {
+        context.liveWattDataStore.edit { it[Keys.CLOCK_OVERLAY_ENABLED] = enabled }
+    }
+
+    suspend fun setClockShowSeconds(enabled: Boolean) {
+        context.liveWattDataStore.edit { it[Keys.CLOCK_SHOW_SECONDS] = enabled }
+    }
+
+    suspend fun setClockPosition(position: ClockPosition) {
+        context.liveWattDataStore.edit { it[Keys.CLOCK_POSITION] = position.name }
+    }
+
+    suspend fun setClockScale(scale: ClockScale) {
+        context.liveWattDataStore.edit { it[Keys.CLOCK_SCALE] = scale.name }
+    }
+
     private inline fun <reified T : Enum<T>> enumOrDefault(raw: String?, default: T): T {
         if (raw == null) return default
         return runCatching { enumValueOf<T>(raw) }.getOrDefault(default)
@@ -162,5 +200,11 @@ class PreferencesRepository(private val context: Context) {
         val DIM_SCREEN = booleanPreferencesKey("dim_screen")
         val KEEP_SCREEN_ON_ALWAYS = booleanPreferencesKey("keep_screen_on_always")
         val IS_PRO_UNLOCKED = booleanPreferencesKey("is_pro_unlocked")
+        val MANUAL_DESIGN_CAPACITY_MAH = intPreferencesKey("manual_design_capacity_mah")
+        val TIER_COLOR_ENABLED = booleanPreferencesKey("tier_color_enabled")
+        val CLOCK_OVERLAY_ENABLED = booleanPreferencesKey("clock_overlay_enabled")
+        val CLOCK_SHOW_SECONDS = booleanPreferencesKey("clock_show_seconds")
+        val CLOCK_POSITION = stringPreferencesKey("clock_position")
+        val CLOCK_SCALE = stringPreferencesKey("clock_scale")
     }
 }
