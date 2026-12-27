@@ -129,7 +129,8 @@ fun HistoryScreen(
                     samples = chartSamples,
                     tempUnit = tempUnit,
                     accentColor = accentColor,
-                    isPreview = !isProUnlocked
+                    isPreview = !isProUnlocked,
+                    onOpenPaywall = onOpenPaywall
                 )
             }
 
@@ -214,7 +215,8 @@ private fun DualAxisPowerTempChart(
     samples: List<ChargingSampleEntity>,
     tempUnit: TempUnit,
     accentColor: Color,
-    isPreview: Boolean
+    isPreview: Boolean,
+    onOpenPaywall: () -> Unit
 ) {
     var scrubIndex by remember(samples) { mutableStateOf<Int?>(null) }
     val selectedSample = scrubIndex?.let { samples.getOrNull(it) } ?: samples.lastOrNull()
@@ -240,7 +242,7 @@ private fun DualAxisPowerTempChart(
                     style = MaterialTheme.typography.labelMedium,
                     color = OledColors.TextSecondary
                 )
-                if (selectedSample != null) {
+                if (!isPreview && selectedSample != null) {
                     val tempVal = formatTemperature(selectedSample.tempC, tempUnit)
                     Text(
                         text = String.format(
@@ -271,10 +273,10 @@ private fun DualAxisPowerTempChart(
                     )
                 }
             } else {
-                Canvas(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(180.dp)
+                val interactionModifier = if (isPreview) {
+                    Modifier
+                } else {
+                    Modifier
                         .pointerInput(samples) {
                             detectTapGestures { offset ->
                                 val ratio = (offset.x / size.width.toFloat()).coerceIn(0f, 1f)
@@ -289,77 +291,125 @@ private fun DualAxisPowerTempChart(
                                 }
                             )
                         }
+                }
+
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(180.dp)
                 ) {
-                    val maxW = (samples.maxOfOrNull { it.watts } ?: 20.0).coerceAtLeast(15.0) * 1.15
-                    val minT = (samples.minOfOrNull { it.tempC } ?: 25.0) - 2.0
-                    val maxT = (samples.maxOfOrNull { it.tempC } ?: 40.0) + 2.0
-                    val tempRange = (maxT - minT).coerceAtLeast(5.0)
-                    val stepX = size.width / (samples.size - 1).coerceAtLeast(1)
+                    Canvas(
+                        modifier = Modifier
+                            .matchParentSize()
+                            .then(interactionModifier)
+                    ) {
+                        val maxW = (samples.maxOfOrNull { it.watts } ?: 20.0).coerceAtLeast(15.0) * 1.15
+                        val minT = (samples.minOfOrNull { it.tempC } ?: 25.0) - 2.0
+                        val maxT = (samples.maxOfOrNull { it.tempC } ?: 40.0) + 2.0
+                        val tempRange = (maxT - minT).coerceAtLeast(5.0)
+                        val stepX = size.width / (samples.size - 1).coerceAtLeast(1)
 
-                    // Subtle horizontal gridlines
-                    for (i in 0..3) {
-                        val y = size.height * (i / 3f)
-                        drawLine(
-                            color = Color(0xFF1A1A1A),
-                            start = Offset(0f, y),
-                            end = Offset(size.width, y),
-                            strokeWidth = 1f
+                        // Subtle horizontal gridlines
+                        for (i in 0..3) {
+                            val y = size.height * (i / 3f)
+                            drawLine(
+                                color = Color(0xFF1A1A1A),
+                                start = Offset(0f, y),
+                                end = Offset(size.width, y),
+                                strokeWidth = 1f
+                            )
+                        }
+
+                        val wattLine = Path()
+                        val wattFill = Path()
+                        val tempLine = Path()
+
+                        samples.forEachIndexed { idx, s ->
+                            val x = idx * stepX
+                            val wy = size.height - ((s.watts / maxW).toFloat() * size.height * 0.9f) - 4f
+                            val ty = size.height - (((s.tempC - minT) / tempRange).toFloat() * size.height * 0.85f) - 8f
+                            if (idx == 0) {
+                                wattLine.moveTo(x, wy)
+                                wattFill.moveTo(x, size.height)
+                                wattFill.lineTo(x, wy)
+                                tempLine.moveTo(x, ty)
+                            } else {
+                                wattLine.lineTo(x, wy)
+                                wattFill.lineTo(x, wy)
+                                tempLine.lineTo(x, ty)
+                            }
+                        }
+                        wattFill.lineTo(size.width, size.height)
+                        wattFill.close()
+
+                        drawPath(
+                            path = wattFill,
+                            brush = Brush.verticalGradient(
+                                listOf(accentColor.copy(alpha = 0.28f), Color.Transparent)
+                            )
                         )
-                    }
+                        drawPath(
+                            path = wattLine,
+                            color = accentColor,
+                            style = Stroke(width = 4f, cap = StrokeCap.Round, join = StrokeJoin.Round)
+                        )
+                        drawPath(
+                            path = tempLine,
+                            color = tempColor.copy(alpha = 0.85f),
+                            style = Stroke(
+                                width = 2.5f,
+                                pathEffect = PathEffect.dashPathEffect(floatArrayOf(10f, 8f), 0f)
+                            )
+                        )
 
-                    val wattLine = Path()
-                    val wattFill = Path()
-                    val tempLine = Path()
-
-                    samples.forEachIndexed { idx, s ->
-                        val x = idx * stepX
-                        val wy = size.height - ((s.watts / maxW).toFloat() * size.height * 0.9f) - 4f
-                        val ty = size.height - (((s.tempC - minT) / tempRange).toFloat() * size.height * 0.85f) - 8f
-                        if (idx == 0) {
-                            wattLine.moveTo(x, wy)
-                            wattFill.moveTo(x, size.height)
-                            wattFill.lineTo(x, wy)
-                            tempLine.moveTo(x, ty)
-                        } else {
-                            wattLine.lineTo(x, wy)
-                            wattFill.lineTo(x, wy)
-                            tempLine.lineTo(x, ty)
+                        if (!isPreview) {
+                            scrubIndex?.let { idx ->
+                                val safeIdx = idx.coerceIn(0, samples.lastIndex)
+                                val x = safeIdx * stepX
+                                drawLine(
+                                    color = Color.White.copy(alpha = 0.45f),
+                                    start = Offset(x, 0f),
+                                    end = Offset(x, size.height),
+                                    strokeWidth = 2f
+                                )
+                                val wy = size.height - ((samples[safeIdx].watts / maxW).toFloat() * size.height * 0.9f) - 4f
+                                drawCircle(color = accentColor, radius = 7f, center = Offset(x, wy))
+                            }
                         }
                     }
-                    wattFill.lineTo(size.width, size.height)
-                    wattFill.close()
 
-                    drawPath(
-                        path = wattFill,
-                        brush = Brush.verticalGradient(
-                            listOf(accentColor.copy(alpha = 0.28f), Color.Transparent)
-                        )
-                    )
-                    drawPath(
-                        path = wattLine,
-                        color = accentColor,
-                        style = Stroke(width = 4f, cap = StrokeCap.Round, join = StrokeJoin.Round)
-                    )
-                    drawPath(
-                        path = tempLine,
-                        color = tempColor.copy(alpha = 0.85f),
-                        style = Stroke(
-                            width = 2.5f,
-                            pathEffect = PathEffect.dashPathEffect(floatArrayOf(10f, 8f), 0f)
-                        )
-                    )
-
-                    scrubIndex?.let { idx ->
-                        val safeIdx = idx.coerceIn(0, samples.lastIndex)
-                        val x = safeIdx * stepX
-                        drawLine(
-                            color = Color.White.copy(alpha = 0.45f),
-                            start = Offset(x, 0f),
-                            end = Offset(x, size.height),
-                            strokeWidth = 2f
-                        )
-                        val wy = size.height - ((samples[safeIdx].watts / maxW).toFloat() * size.height * 0.9f) - 4f
-                        drawCircle(color = accentColor, radius = 7f, center = Offset(x, wy))
+                    if (isPreview) {
+                        Box(
+                            modifier = Modifier
+                                .matchParentSize()
+                                .background(Color.Black.copy(alpha = 0.58f))
+                                .clickable(onClick = onOpenPaywall),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Surface(
+                                shape = RoundedCornerShape(999.dp),
+                                color = Color(0xFF1A1407),
+                                border = BorderStroke(1.dp, OledColors.WarningAmber.copy(alpha = 0.55f))
+                            ) {
+                                Row(
+                                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Outlined.Lock,
+                                        contentDescription = null,
+                                        tint = OledColors.WarningAmber,
+                                        modifier = Modifier.size(15.dp)
+                                    )
+                                    Spacer(modifier = Modifier.width(6.dp))
+                                    Text(
+                                        text = "PRO · ${stringResource(R.string.history_sample_curve)}",
+                                        style = MaterialTheme.typography.labelMedium,
+                                        color = OledColors.WarningAmber
+                                    )
+                                }
+                            }
+                        }
                     }
                 }
             }
@@ -370,11 +420,13 @@ private fun DualAxisPowerTempChart(
             ) {
                 LegendDot(color = accentColor, label = stringResource(R.string.legend_watts))
                 LegendDot(color = tempColor, label = stringResource(R.string.legend_temp))
-                Text(
-                    text = stringResource(R.string.history_drag_hint),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = OledColors.TextMuted
-                )
+                if (!isPreview) {
+                    Text(
+                        text = stringResource(R.string.history_drag_hint),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = OledColors.TextMuted
+                    )
+                }
             }
         }
     }
