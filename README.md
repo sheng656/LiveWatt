@@ -22,6 +22,11 @@ A zero-ad, 100% offline-first Android app that turns your OLED screen into a pur
 ## Privacy
 LiveWatt collects **zero data**, declares **no `INTERNET` permission**, strips `AD_ID`, and stores all preferences and charging sessions strictly on-device. See [PRIVACY_POLICY.md](PRIVACY_POLICY.md).
 
+## Download
+Get the latest pre-built Release APK (R8-minified, zero `DebugSimulator`, zero ads, zero network permissions) directly from [GitHub Releases](https://github.com/sheng656/LiveWatt/releases/latest) — binaries are hosted on Releases instead of Git history so the repository stays lightweight.
+
+> **Note on signing & promo codes:** Pre-Play GitHub test APKs are signed with a temporary debug keystore until production Google Play signing is configured. Lifetime Pro promo codes are distributed via **Google Play Console → Monetize → Promo codes** (no hardcoded codes exist in this repository).
+
 ## Tech Stack
 - Kotlin + Jetpack Compose + Material 3
 - Room (local charging session storage)
